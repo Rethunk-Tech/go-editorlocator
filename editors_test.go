@@ -118,21 +118,23 @@ func TestCommandExe(t *testing.T) {
 	}
 }
 
+var kindCases = map[string]Kind{
+	"/usr/bin/code":                                    VSCodeFamily,
+	"/usr/bin/code-insiders":                           VSCodeFamily,
+	"/usr/bin/codelite":                                Other,
+	"C:/Editors/code.cmd":                              VSCodeFamily,
+	"C:/Editors/code.exe":                              VSCodeFamily,
+	"/usr/local/bin/cursor":                            VSCodeFamily,
+	"/var/lib/flatpak/exports/bin/com.vscodium.codium": VSCodeFamily,
+	"/opt/rider/bin/rider.sh":                          JetBrains,
+	"C:/VS/2022/Common7/IDE/devenv.exe":                VisualStudio,
+	"/usr/bin/monodevelop":                             Other,
+	"/usr/bin/provider.sh":                             Other,
+	"/var/lib/flatpak/exports/bin/com.jetbrains.Rider": JetBrains,
+}
+
 func TestKindOfReadsTheProgramNameAlone(t *testing.T) {
-	for program, want := range map[string]Kind{
-		"/usr/bin/code":                                    VSCodeFamily,
-		"/usr/bin/code-insiders":                           VSCodeFamily,
-		"/usr/bin/codelite":                                Other,
-		"C:/Editors/code.cmd":                              VSCodeFamily,
-		"C:/Editors/code.exe":                              VSCodeFamily,
-		"/usr/local/bin/cursor":                            VSCodeFamily,
-		"/var/lib/flatpak/exports/bin/com.vscodium.codium": VSCodeFamily,
-		"/opt/rider/bin/rider.sh":                          JetBrains,
-		"C:/VS/2022/Common7/IDE/devenv.exe":                VisualStudio,
-		"/usr/bin/monodevelop":                             Other,
-		"/usr/bin/provider.sh":                             Other,
-		"/var/lib/flatpak/exports/bin/com.jetbrains.Rider": JetBrains,
-	} {
+	for program, want := range kindCases {
 		if got := KindOf(program); got != want {
 			t.Errorf("%s: got %v, want %v", program, got, want)
 		}

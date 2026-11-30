@@ -116,13 +116,9 @@ func FuzzCommandExe(f *testing.F) {
 }
 
 func FuzzKindOf(f *testing.F) {
-	f.Add("/usr/bin/code")
-	f.Add("/usr/bin/code-insiders")
-	f.Add("/usr/local/bin/cursor")
-	f.Add("/var/lib/flatpak/exports/bin/com.vscodium.codium")
-	f.Add("/opt/rider/bin/rider.sh")
-	f.Add("C:/VS/2022/Common7/IDE/devenv.exe")
-	f.Add("/usr/bin/monodevelop")
+	for program := range kindCases {
+		f.Add(program)
+	}
 	f.Fuzz(func(t *testing.T, program string) {
 		got := KindOf(program)
 		if got < Other || got > VisualStudio {
