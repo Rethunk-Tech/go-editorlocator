@@ -171,7 +171,8 @@ func FuzzVersioned(f *testing.F) {
 		if got != want {
 			t.Fatalf("got %q, want %q", got, want)
 		}
-		if len(got) > len(name)+1+len(body) {
+		// json.Unmarshal turns each invalid UTF-8 byte into U+FFFD (3 bytes).
+		if len(got) > len(name)+1+3*len(body) {
 			t.Fatalf("result %d longer than inputs %d+%d", len(got), len(name), len(body))
 		}
 	})
