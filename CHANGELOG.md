@@ -6,6 +6,10 @@ Notable changes to `go-editorlocator`. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Update dependencies (`go-desktopenv` v0.9.4).
+
 ## [0.1.2] - 2026-11-21
 
 ### Fixed
