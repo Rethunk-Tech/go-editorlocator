@@ -267,7 +267,7 @@ func TestFindAddsEachVisualStudioVswhereLists(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	data, err := os.ReadFile(src) //nolint:gosec // G304: src is this test binary from os.Executable.
+	data, err := os.ReadFile(src)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -275,7 +275,7 @@ func TestFindAddsEachVisualStudioVswhereLists(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(root, "Microsoft Visual Studio", "Installer"), 0o750); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(vswhere, data, 0o700); err != nil { //nolint:gosec // G703: vswhere is under t.TempDir().
+	if err := os.WriteFile(vswhere, data, 0o700); err != nil {
 		t.Fatal(err)
 	}
 	found := Find()
@@ -293,11 +293,11 @@ func cloneExecutable(t *testing.T, name string) string {
 		t.Fatal(err)
 	}
 	dst := filepath.Join(t.TempDir(), name)
-	data, err := os.ReadFile(src) //nolint:gosec // G304: src is this test binary from os.Executable.
+	data, err := os.ReadFile(src)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(dst, data, 0o600); err != nil { //nolint:gosec // G703: dst is under t.TempDir().
+	if err := os.WriteFile(dst, data, 0o600); err != nil {
 		t.Fatal(err)
 	}
 	return dst
